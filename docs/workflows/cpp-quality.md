@@ -75,7 +75,7 @@
 | `cppcheck_include_file` | string | `''` | Path to file containing include dirs for cppcheck (one per line) |
 | `cppcheck_std` | string | `'c++23'` | C++ standard for cppcheck |
 | `runner` | string | `'"ubuntu-latest"'` | Runner labels as JSON (e.g., "\"ubuntu-latest\"" or "[\"self-hosted\",\"X64\",\"Linux\"]") |
-| `light_runner` | string | `''` | Runner labels as JSON for the script-only jobs (doctest, file naming, cout and new/delete bans); empty = `runner` |
+| `light_runner` | string | `''` | Runner labels as JSON for the script-only jobs (doctest, file naming, cout and new/delete bans); empty = runner |
 | `file_extensions` | string | `'cpp hpp h cc cxx'` | Space-separated C++ file extensions to check |
 | `enforce_doctest` | boolean | `false` | Require doctest instead of gtest in test files |
 | `test_file_pattern` | string | `'test'` | Grep pattern to identify test files (matched against path) |
