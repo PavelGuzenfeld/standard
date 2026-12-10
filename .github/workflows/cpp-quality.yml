@@ -39,6 +39,10 @@ on:
         type: string
         default: '"ubuntu-latest"'
         description: 'Runner labels as JSON (e.g., "\"ubuntu-latest\"" or "[\"self-hosted\",\"X64\",\"Linux\"]")'
+      light_runner:
+        type: string
+        default: ''
+        description: 'Runner labels as JSON for the script-only jobs (doctest, file naming, cout and new/delete bans); empty = runner'
       file_extensions:
         type: string
         default: 'cpp hpp h cc cxx'
@@ -880,7 +884,7 @@ jobs:
 
   doctest-enforce:
     name: doctest enforcement
-    runs-on: ${{ fromJSON(inputs.runner) }}
+    runs-on: ${{ fromJSON(inputs.light_runner || inputs.runner) }}
     if: inputs.enforce_doctest && (inputs.select_jobs == 'all' || contains(inputs.select_jobs, 'doctest'))
     steps:
       - name: Check out repository
@@ -975,7 +979,7 @@ jobs:
 
   file-naming:
     name: file naming
-    runs-on: ${{ fromJSON(inputs.runner) }}
+    runs-on: ${{ fromJSON(inputs.light_runner || inputs.runner) }}
     if: inputs.enable_file_naming && (inputs.select_jobs == 'all' || contains(inputs.select_jobs, 'file-naming'))
     steps:
       - name: Check out repository
@@ -1131,7 +1135,7 @@ jobs:
 
   cout-ban:
     name: cout/printf ban
-    runs-on: ${{ fromJSON(inputs.runner) }}
+    runs-on: ${{ fromJSON(inputs.light_runner || inputs.runner) }}
     if: inputs.ban_cout && (inputs.select_jobs == 'all' || contains(inputs.select_jobs, 'cout-ban'))
     steps:
       - name: Check out repository
@@ -1212,7 +1216,7 @@ jobs:
 
   new-delete-ban:
     name: new/delete ban
-    runs-on: ${{ fromJSON(inputs.runner) }}
+    runs-on: ${{ fromJSON(inputs.light_runner || inputs.runner) }}
     if: inputs.ban_new && (inputs.select_jobs == 'all' || contains(inputs.select_jobs, 'new-delete-ban'))
     steps:
       - name: Check out repository
