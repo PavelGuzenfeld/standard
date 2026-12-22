@@ -10,7 +10,9 @@ trap 'rm -rf "$WORK"' EXIT
 cp "$ROOT/.github/workflows/cpp-quality.yml" "$WORK/cpp-quality.yml"
 cp -r "$ROOT/tests/jscpd-tools" "$WORK/tools"
 rm -rf "$WORK/tools/node_modules"
-sed -i 's/5\.4\.3/9.9.9/g' "$WORK/tools/package.json" "$WORK/tools/package-lock.json"
+JSCPD_VERSION=$(jq -r .dependencies.jscpd "$WORK/tools/package.json")
+JSCPD_VERSION_PATTERN="${JSCPD_VERSION//./\\.}"
+sed -i "s/$JSCPD_VERSION_PATTERN/9.9.9/g" "$WORK/tools/package.json" "$WORK/tools/package-lock.json"
 
 FAILED=0
 
@@ -30,7 +32,7 @@ else
     FAILED=1
 fi
 
-if diff -q <(grep -vE '9\.9\.9' "$WORK/cpp-quality.yml") <(grep -vE '5\.4\.3' "$ROOT/.github/workflows/cpp-quality.yml") >/dev/null; then
+if diff -q <(grep -vE '9\.9\.9' "$WORK/cpp-quality.yml") <(grep -vE "$JSCPD_VERSION_PATTERN" "$ROOT/.github/workflows/cpp-quality.yml") >/dev/null; then
     echo "PASS: the sync touches only the manifest lines"
 else
     echo "FAIL: the sync changed lines outside the manifest"
