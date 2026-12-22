@@ -12,7 +12,7 @@
 
 If you discover a security vulnerability in this project, please report it responsibly.
 
-Please report security vulnerabilities by [opening a GitHub issue](https://github.com/PavelGuzenfeld/standard/issues/new?labels=security&title=Security%3A+).
+Please report security vulnerabilities through [private vulnerability reporting](https://github.com/PavelGuzenfeld/standard/security/advisories/new), not a public issue.
 
 Include:
 - Description of the vulnerability
